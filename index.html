@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>明天早餐吃什么 - 高中生专属早餐规划</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5; color: #333; min-height: 100vh;
+  }
+
+  /* ===== TOP NAV ===== */
+  .top-nav {
+    background: white; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 60px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .nav-logo .logo-icon { font-size: 28px; }
+  .nav-logo .logo-text { font-size: 20px; font-weight: 700; color: #333; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a {
+    text-decoration: none; color: #666; font-size: 14px; font-weight: 500;
+    padding: 6px 0; border-bottom: 2px solid transparent; transition: all 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: #FF6B35; border-bottom-color: #FF6B35; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 50%, #FFB088 100%);
+    padding: 48px 32px 56px; color: white; text-align: center;
+  }
+  .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+  .hero p { font-size: 16px; opacity: 0.9; max-width: 500px; margin: 0 auto 24px; line-height: 1.6; }
+  .hero-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .hero-badge {
+    background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);
+    padding: 6px 16px; border-radius: 20px; font-size: 13px;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  /* ===== MODE TOGGLE ===== */
+  .mode-section { margin-bottom: 24px; }
+  .mode-bar {
+    display: inline-flex; background: white; border-radius: 14px;
+    padding: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .mode-btn {
+    padding: 10px 28px; border-radius: 12px; border: none; background: none;
+    font-size: 14px; font-weight: 500; color: #999; cursor: pointer; transition: all 0.2s;
+  }
+  .mode-btn.active { background: #FF6B35; color: white; font-weight: 600; box-shadow: 0 2px 8px rgba(255,107,53,0.3); }
+
+  /* ===== REMINDER BANNER ===== */
+  .reminder-banner {
+    background: #FFF3E0; border-radius: 12px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #E65100; margin-bottom: 24px;
+    border: 1px solid #FFE0B2;
+  }
+  .reminder-banner .bell { font-size: 20px; }
+
+  /* ===== DATE BAR ===== */
+  .date-bar {
+    display: flex; gap: 8px; margin-bottom: 24px;
+    overflow-x: auto; padding-bottom: 4px;
+  }
+  .date-item {
+    flex-shrink: 0; width: 72px; text-align: center;
+    padding: 10px 8px; border-radius: 14px; cursor: pointer;
+    transition: all 0.2s; background: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .date-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .date-item .weekday { font-size: 12px; color: #999; }
+  .date-item .day { font-size: 22px; font-weight: 700; color: #333; margin-top: 4px; }
+  .date-item.active { background: #FF6B35; box-shadow: 0 4px 16px rgba(255,107,53,0.3); }
+  .date-item.active .weekday, .date-item.active .day { color: white; }
+  .date-item .label-today { font-size: 10px; color: #FF6B35; font-weight: 600; }
+  .date-item.active .label-today { color: rgba(255,255,255,0.8); }
+
+  /* ===== BREAKFAST CARD ===== */
+  .breakfast-card {
+    background: white; border-radius: 20px; padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+  }
+  .bf-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px;
+  }
+  .bf-label { display: flex; align-items: center; gap: 14px; }
+  .bf-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+  }
+  .bf-name { font-size: 22px; font-weight: 700; color: #333; }
+  .bf-time { font-size: 13px; color: #999; margin-top: 4px; }
+  .bf-refresh {
+    background: white; border: 2px solid #eee; border-radius: 12px;
+    padding: 10px 20px; font-size: 14px; color: #666; cursor: pointer;
+    transition: all 0.2s; font-weight: 500;
+  }
+  .bf-refresh:hover { border-color: #FF6B35; color: #FF6B35; background: #FFF8F5; }
+
+  /* ===== DISH GRID ===== */
+  .dish-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (max-width: 600px) { .dish-grid { grid-template-columns: 1fr; } }
+
+  .dish-item {
+    background: #fafafa; border-radius: 16px; padding: 18px;
+    cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+  }
+  .dish-item:hover { border-color: #FFE0B2; background: #FFFAF5; }
+  .dish-item:active { transform: scale(0.98); }
+  .dish-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .dish-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dish-name { font-size: 16px; font-weight: 600; color: #333; }
+  .dish-main-tag {
+    font-size: 11px; background: #FF6B35; color: white;
+    padding: 2px 8px; border-radius: 6px; font-weight: 500;
+  }
+  .dish-cal { font-size: 13px; color: #999; white-space: nowrap; }
+  .dish-expand { font-size: 12px; color: #ccc; transition: transform 0.3s; margin-left: 8px; }
+  .dish-expand.open { transform: rotate(180deg); }
+  .dish-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .dish-detail.open { max-height: 600px; }
+  .dish-detail-inner {
+    padding-top: 14px; margin-top: 14px;
+    border-top: 1px dashed #e0e0e0;
+  }
+  .recipe-label { font-size: 13px; color: #FF6B35; font-weight: 600; margin-bottom: 6px; }
+  .recipe-text { font-size: 13px; color: #666; line-height: 2; }
+  .recipe-tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .recipe-tag {
+    display: inline-block; background: #E8F5E9; color: #2E7D32;
+    font-size: 11px; padding: 3px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .recipe-tag.fat-loss { background: #E3F2FD; color: #1565C0; }
+
+  /* ===== NUTRITION ===== */
+  .nutrition-section {
+    background: white; border-radius: 20px; padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+  }
+  .section-title { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 16px; }
+  .nutrition-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .nutrition-grid { grid-template-columns: repeat(2, 1fr); } }
+  .nutr-card {
+    background: linear-gradient(135deg, #fafafa, #f5f5f5); border-radius: 14px;
+    padding: 16px; text-align: center; border: 1px solid #f0f0f0;
+  }
+  .nutr-val { font-size: 24px; font-weight: 800; color: #FF6B35; }
+  .nutr-label { font-size: 12px; color: #999; margin-top: 4px; }
+
+  /* ===== TIPS ===== */
+  .tips-card {
+    border-radius: 14px; padding: 18px 20px; font-size: 14px; line-height: 1.8;
+    margin-top: 16px;
+  }
+  .tips-card.normal { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+  .tips-card.fat-loss { background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
+  .tips-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+
+  /* ===== SHOPPING ===== */
+  .shopping-section {
+    background: white; border-radius: 20px; padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+  }
+  .shopping-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .shopping-left { display: flex; align-items: center; gap: 10px; }
+  .shopping-count { font-size: 13px; color: #FF6B35; background: #FFF3E0; padding: 3px 12px; border-radius: 10px; font-weight: 500; }
+  .shopping-copy {
+    background: #FF6B35; color: white; border: none; border-radius: 12px;
+    padding: 10px 24px; font-size: 14px; cursor: pointer; font-weight: 600;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(255,107,53,0.3);
+  }
+  .shopping-copy:hover { background: #E55A2B; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,107,53,0.4); }
+  .shopping-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .shop-item {
+    background: #fafafa; border-radius: 12px; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid #f0f0f0;
+  }
+  .shop-item .name { font-size: 14px; color: #555; }
+  .shop-item .qty { font-size: 13px; color: #FF6B35; font-weight: 700; }
+
+  /* ===== REMINDER CARD ===== */
+  .reminder-card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 20px; padding: 28px; color: white;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .reminder-info { flex: 1; }
+  .reminder-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .reminder-text { font-size: 14px; opacity: 0.9; line-height: 1.6; }
+  .reminder-time {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 8px 16px; font-size: 14px; margin-top: 12px;
+  }
+  .reminder-icon { font-size: 64px; opacity: 0.3; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center; padding: 32px 16px; color: #ccc; font-size: 12px;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(0,0,0,0.8); color: white;
+    padding: 14px 32px; border-radius: 14px;
+    font-size: 15px; z-index: 999;
+    opacity: 0; transition: all 0.3s; pointer-events: none;
+    backdrop-filter: blur(8px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  /* ===== SPA PAGE SECTIONS ===== */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* ===== PAGE: WEEK PLAN ===== */
+  .week-hero {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 50%, #FFB088 100%);
+    padding: 36px 32px 44px; color: white; text-align: center;
+  }
+  .week-hero h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+  .week-hero p { font-size: 15px; opacity: 0.9; }
+  .week-mode-bar {
+    display: inline-flex; background: rgba(255,255,255,0.2); border-radius: 14px;
+    padding: 4px; margin-top: 16px;
+  }
+  .week-mode-btn {
+    padding: 8px 22px; border-radius: 12px; border: none; background: none;
+    font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s;
+  }
+  .week-mode-btn.active { background: white; color: #FF6B35; font-weight: 600; }
+
+  .week-table-card {
+    background: white; border-radius: 20px; padding: 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .week-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+  }
+  .week-table th {
+    background: #FFF3E0; color: #E65100; font-weight: 600;
+    padding: 12px 14px; text-align: left; border-bottom: 2px solid #FFE0B2;
+    white-space: nowrap;
+  }
+  .week-table td {
+    padding: 14px; border-bottom: 1px solid #f0f0f0; vertical-align: top;
+  }
+  .week-table tr:last-child td { border-bottom: none; }
+  .week-table tr:hover td { background: #FFFAF5; }
+  .week-table .day-name { font-weight: 700; color: #FF6B35; white-space: nowrap; }
+  .week-table .day-date { font-size: 12px; color: #999; }
+  .week-table .main-dish { font-weight: 600; color: #333; }
+  .week-table .side-dishes { color: #666; font-size: 13px; }
+  .week-table .total-cal { font-weight: 700; color: #FF6B35; white-space: nowrap; }
+
+  .week-avg-card {
+    background: white; border-radius: 20px; padding: 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+  }
+  .week-avg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .week-avg-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .week-action-bar {
+    text-align: center; margin-bottom: 24px;
+  }
+  .week-regen-btn {
+    background: #FF6B35; color: white; border: none; border-radius: 14px;
+    padding: 14px 36px; font-size: 15px; cursor: pointer; font-weight: 600;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(255,107,53,0.3);
+  }
+  .week-regen-btn:hover { background: #E55A2B; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,53,0.4); }
+
+  /* ===== PAGE: SHOPPING LIST ===== */
+  .shop-hero {
+    background: linear-gradient(135deg, #43a047 0%, #66bb6a 50%, #a5d6a7 100%);
+    padding: 36px 32px 44px; color: white; text-align: center;
+  }
+  .shop-hero h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+  .shop-hero p { font-size: 15px; opacity: 0.9; }
+
+  .shop-category-card {
+    background: white; border-radius: 20px; padding: 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 20px;
+  }
+  .shop-category-title {
+    font-size: 16px; font-weight: 700; color: #333; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .shop-category-title .cat-icon { font-size: 20px; }
+  .shop-category-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+  }
+  .shop-list-item {
+    background: #fafafa; border-radius: 12px; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid #f0f0f0;
+  }
+  .shop-list-item .item-name { font-size: 14px; color: #555; }
+  .shop-list-item .item-qty { font-size: 13px; color: #43a047; font-weight: 700; }
+
+  .shop-copy-all-bar {
+    text-align: center; margin-bottom: 24px;
+  }
+  .shop-copy-all-btn {
+    background: #43a047; color: white; border: none; border-radius: 14px;
+    padding: 14px 36px; font-size: 15px; cursor: pointer; font-weight: 600;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(67,160,71,0.3);
+  }
+  .shop-copy-all-btn:hover { background: #388e3c; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(67,160,71,0.4); }
+
+  .shop-total-card {
+    background: white; border-radius: 20px; padding: 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+    text-align: center;
+  }
+  .shop-total-label { font-size: 14px; color: #999; margin-bottom: 8px; }
+  .shop-total-value { font-size: 32px; font-weight: 800; color: #43a047; }
+  .shop-total-note { font-size: 12px; color: #bbb; margin-top: 6px; }
+
+  /* ===== PAGE: PROFILE ===== */
+  .profile-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #9c88ff 100%);
+    padding: 36px 32px 44px; color: white; text-align: center;
+  }
+  .profile-hero h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+  .profile-hero p { font-size: 15px; opacity: 0.9; }
+
+  .profile-card {
+    background: white; border-radius: 20px; padding: 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06); margin-bottom: 24px;
+  }
+  .profile-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 0; border-bottom: 1px solid #f0f0f0;
+  }
+  .profile-row:last-child { border-bottom: none; }
+  .profile-label {
+    font-size: 15px; font-weight: 600; color: #333;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .profile-label .label-icon { font-size: 20px; }
+
+  .profile-select {
+    padding: 10px 16px; border: 2px solid #eee; border-radius: 12px;
+    font-size: 14px; color: #333; background: #fafafa; cursor: pointer;
+    outline: none; transition: border-color 0.2s;
+    min-width: 160px;
+  }
+  .profile-select:focus { border-color: #667eea; }
+
+  .profile-toggle {
+    display: flex; background: #f0f0f0; border-radius: 12px; padding: 3px;
+  }
+  .profile-toggle-btn {
+    padding: 8px 20px; border-radius: 10px; border: none; background: none;
+    font-size: 13px; font-weight: 500; color: #999; cursor: pointer; transition: all 0.2s;
+  }
+  .profile-toggle-btn.active { background: #667eea; color: white; font-weight: 600; }
+
+  .taste-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+  .taste-tag {
+    padding: 8px 18px; border-radius: 20px; border: 2px solid #e0e0e0;
+    font-size: 13px; color: #666; cursor: pointer; transition: all 0.2s;
+    background: white; user-select: none;
+  }
+  .taste-tag:hover { border-color: #667eea; color: #667eea; }
+  .taste-tag.active { background: #667eea; color: white; border-color: #667eea; }
+
+  .profile-save-bar { text-align: center; margin-top: 8px; }
+  .profile-save-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none;
+    border-radius: 14px; padding: 14px 48px; font-size: 15px; cursor: pointer;
+    font-weight: 600; transition: all 0.2s; box-shadow: 0 4px 16px rgba(102,126,234,0.3);
+  }
+  .profile-save-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); }
+</style>
+</head>
+<body>
+
+<!-- Top Nav -->
+<nav class="top-nav">
+  <div class="nav-logo" onclick="switchPage('home')">
+    <span class="logo-icon">🍳</span>
+    <span class="logo-text">明天早餐吃什么</span>
+  </div>
+  <div class="nav-links">
+    <a href="javascript:void(0)" class="active" data-page="home" onclick="switchPage('home')">明日早餐</a>
+    <a href="javascript:void(0)" data-page="week" onclick="switchPage('week')">本周计划</a>
+    <a href="javascript:void(0)" data-page="shopping" onclick="switchPage('shopping')">买菜清单</a>
+    <a href="javascript:void(0)" data-page="profile" onclick="switchPage('profile')">我的</a>
+  </div>
+</nav>
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div class="page-section active" id="page-home">
+
+<!-- Hero -->
+<div class="hero">
+  <h1>明天早餐吃什么？</h1>
+  <p>每天下午5点自动推送明天早餐方案，再也不用发愁做什么。每道菜附带做法，买菜清单一键复制。</p>
+  <div class="hero-badges">
+    <span class="hero-badge">🎯 高中生专属营养</span>
+    <span class="hero-badge">📝 每道菜有做法</span>
+    <span class="hero-badge">🔥 减脂模式可选</span>
+    <span class="hero-badge">🛒 买菜清单自动生成</span>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="container">
+
+  <!-- Mode Toggle -->
+  <div class="mode-section">
+    <div class="mode-bar">
+      <button class="mode-btn active" onclick="switchMode('normal', this)">💪 营养均衡模式</button>
+      <button class="mode-btn" onclick="switchMode('fatloss', this)">🔥 减脂轻食模式</button>
+    </div>
+  </div>
+
+  <!-- Reminder -->
+  <div class="reminder-banner">
+    <span class="bell">🔔</span>
+    <span><strong>提前提醒已开启：</strong>每天下午 5:00 自动推送明天早餐方案 + 买菜清单到微信</span>
+  </div>
+
+  <!-- Date Bar -->
+  <div class="date-bar" id="dateBar">
+    <div class="date-item" data-day="0">
+      <div class="weekday">周一</div><div class="day">14</div>
+    </div>
+    <div class="date-item" data-day="1">
+      <div class="weekday">周二</div><div class="day">15</div>
+    </div>
+    <div class="date-item" data-day="2">
+      <div class="weekday">周三</div><div class="day">16</div>
+    </div>
+    <div class="date-item active" data-day="3">
+      <div class="weekday">周四</div><div class="day">17</div><div class="label-today">明天</div>
+    </div>
+    <div class="date-item" data-day="4">
+      <div class="weekday">周五</div><div class="day">18</div>
+    </div>
+    <div class="date-item" data-day="5">
+      <div class="weekday">周六</div><div class="day">19</div>
+    </div>
+    <div class="date-item" data-day="6">
+      <div class="weekday">周日</div><div class="day">20</div>
+    </div>
+  </div>
+
+  <!-- Breakfast Card -->
+  <div class="breakfast-card">
+    <div class="bf-header">
+      <div class="bf-label">
+        <div class="bf-icon">🌅</div>
+        <div>
+          <div class="bf-name">明天早餐方案</div>
+          <div class="bf-time">7:00 开饭 · 约15分钟搞定</div>
+        </div>
+      </div>
+      <button class="bf-refresh" onclick="refreshBreakfast()">🔄 换一组</button>
+    </div>
+    <div class="dish-grid" id="dishList"></div>
+  </div>
+
+  <!-- Nutrition -->
+  <div class="nutrition-section">
+    <div class="section-title">📊 营养总览</div>
+    <div class="nutrition-grid" id="nutritionGrid"></div>
+    <div class="tips-card" id="nutritionTips"></div>
+  </div>
+
+  <!-- Shopping -->
+  <div class="shopping-section">
+    <div class="shopping-header">
+      <div class="shopping-left">
+        <div class="section-title" style="margin-bottom:0;">🛒 明早买菜清单</div>
+        <span class="shopping-count" id="shopCount">共0样</span>
+      </div>
+      <button class="shopping-copy" onclick="copyList()">📋 一键复制清单</button>
+    </div>
+    <div class="shopping-grid" id="shoppingList"></div>
+  </div>
+
+  <!-- Reminder Card -->
+  <div class="reminder-card">
+    <div class="reminder-info">
+      <div class="reminder-title">⏰ 提前提醒，再也不忘买菜</div>
+      <div class="reminder-text">每天下午 5:00 自动推送明天早餐方案和买菜清单到微信，妈妈只需要看一眼，就知道明天做什么、该买什么。</div>
+      <div class="reminder-time">下次推送：今天 17:00</div>
+    </div>
+    <div class="reminder-icon">⏰</div>
+  </div>
+
+</div>
+
+</div>
+<!-- END PAGE: HOME -->
+
+<!-- ==================== PAGE: WEEK PLAN ==================== -->
+<div class="page-section" id="page-week">
+
+<div class="week-hero">
+  <h1>📅 本周早餐计划</h1>
+  <p>一周七天，每天不重样，营养搭配全搞定</p>
+  <div class="week-mode-bar">
+    <button class="week-mode-btn active" data-wmode="normal" onclick="switchWeekMode('normal', this)">💪 营养均衡</button>
+    <button class="week-mode-btn" data-wmode="fatloss" onclick="switchWeekMode('fatloss', this)">🔥 减脂轻食</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="week-table-card">
+    <table class="week-table" id="weekTable">
+      <thead>
+        <tr>
+          <th>星期</th>
+          <th>日期</th>
+          <th>主食</th>
+          <th>配菜</th>
+          <th>总热量</th>
+        </tr>
+      </thead>
+      <tbody id="weekTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="week-avg-card">
+    <div class="section-title">📊 本周营养平均值</div>
+    <div class="week-avg-grid" id="weekAvgGrid"></div>
+  </div>
+
+  <div class="week-action-bar">
+    <button class="week-regen-btn" onclick="regenWeekPlan()">🔄 一键重新生成整周计划</button>
+  </div>
+</div>
+
+</div>
+<!-- END PAGE: WEEK -->
+
+<!-- ==================== PAGE: SHOPPING ==================== -->
+<div class="page-section" id="page-shopping">
+
+<div class="shop-hero">
+  <h1>🛒 本周买菜清单</h1>
+  <p>汇总七天所有食材，按分类整理，一键复制去超市</p>
+</div>
+
+<div class="container" id="shopPageContainer"></div>
+
+</div>
+<!-- END PAGE: SHOPPING -->
+
+<!-- ==================== PAGE: PROFILE ==================== -->
+<div class="page-section" id="page-profile">
+
+<div class="profile-hero">
+  <h1>⚙️ 我的设置</h1>
+  <p>个性化你的早餐偏好，让推荐更精准</p>
+</div>
+
+<div class="container">
+  <div class="profile-card">
+    <div class="profile-row">
+      <div class="profile-label"><span class="label-icon">⏰</span> 提醒时间</div>
+      <select class="profile-select" id="profileReminder">
+        <option value="16:00">下午 4:00</option>
+        <option value="17:00" selected>下午 5:00</option>
+        <option value="18:00">下午 6:00</option>
+        <option value="19:00">下午 7:00</option>
+      </select>
+    </div>
+    <div class="profile-row">
+      <div class="profile-label"><span class="label-icon">🎯</span> 模式偏好</div>
+      <div class="profile-toggle">
+        <button class="profile-toggle-btn active" data-pmode="normal" onclick="switchProfileMode('normal', this)">营养均衡</button>
+        <button class="profile-toggle-btn" data-pmode="fatloss" onclick="switchProfileMode('fatloss', this)">减脂轻食</button>
+      </div>
+    </div>
+    <div class="profile-row">
+      <div class="profile-label"><span class="label-icon">👅</span> 口味偏好</div>
+      <div class="taste-tags" id="tasteTags">
+        <span class="taste-tag" data-taste="清淡" onclick="toggleTaste(this)">清淡</span>
+        <span class="taste-tag active" data-taste="咸香" onclick="toggleTaste(this)">咸香</span>
+        <span class="taste-tag" data-taste="甜食" onclick="toggleTaste(this)">甜食</span>
+        <span class="taste-tag" data-taste="辛辣" onclick="toggleTaste(this)">辛辣</span>
+      </div>
+    </div>
+    <div class="profile-row">
+      <div class="profile-label"><span class="label-icon">🎓</span> 孩子年级</div>
+      <select class="profile-select" id="profileGrade">
+        <option value="高一">高一</option>
+        <option value="高二">高二</option>
+        <option value="高三" selected>高三</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="profile-save-bar">
+    <button class="profile-save-btn" onclick="saveProfile()">💾 保存设置</button>
+  </div>
+</div>
+
+</div>
+<!-- END PAGE: PROFILE -->
+
+<div class="footer">明天早餐吃什么 · 让妈妈每天少想10分钟</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const breakfastData = {
+  normal: [
+    {
+      dishes: [
+        { name: '鸡蛋灌饼', main: true, cal: '280 kcal',
+          recipe: '1. 面粉加水搅成稀糊，加少许盐\n2. 平底锅刷油，倒入面糊摊成薄饼\n3. 打一个鸡蛋在饼上，摊匀\n4. 翻面刷酱，卷起切段',
+          tags: ['高蛋白', '快手10分钟'] },
+        { name: '小米粥', main: false, cal: '120 kcal',
+          recipe: '1. 小米洗净，加水（1:10比例）\n2. 大火烧开转小火煮20分钟\n3. 关火焖5分钟，可加红枣枸杞',
+          tags: ['养胃', '安神'] },
+        { name: '凉拌黄瓜', main: false, cal: '35 kcal',
+          recipe: '1. 黄瓜拍碎切段\n2. 蒜末+醋+生抽+香油+少许糖拌匀\n3. 浇在黄瓜上即可',
+          tags: ['爽口', '补充维生素'] },
+        { name: '牛奶 250ml', main: false, cal: '160 kcal',
+          recipe: '直接饮用或微波炉加热1分钟',
+          tags: ['补钙', '高中生必备'] },
+      ],
+      nutrition: { cal: '595 kcal', pro: '24g', carb: '72g', fat: '18g' },
+      tips: '高中生早餐建议热量500-650kcal，蛋白质20g以上。鸡蛋+牛奶提供优质蛋白，小米粥养胃，黄瓜补充维生素。这套搭配营养均衡，能支撑上午4-5小时的学习精力。',
+      shopping: [{n:'鸡蛋',q:'×10'},{n:'面粉',q:'1袋'},{n:'小米',q:'500g'},{n:'黄瓜',q:'×2'},{n:'牛奶',q:'1盒'}]
+    },
+    {
+      dishes: [
+        { name: '鲜肉包子', main: true, cal: '250 kcal',
+          recipe: '1. 面粉+酵母+温水揉面，发酵1小时\n2. 猪肉馅+葱姜+生抽+香油调馅\n3. 包好后蒸15分钟，关火焖3分钟',
+          tags: ['高蛋白', '可提前做'] },
+        { name: '豆浆', main: false, cal: '90 kcal',
+          recipe: '黄豆提前泡一晚，加水放入豆浆机，选择"豆浆"模式即可',
+          tags: ['植物蛋白', '补脑'] },
+        { name: '水煮蛋', main: false, cal: '75 kcal',
+          recipe: '冷水下锅，水开后煮7分钟，过凉水剥壳',
+          tags: ['完美蛋白质', '3分钟'] },
+        { name: '苹果', main: false, cal: '80 kcal',
+          recipe: '洗净切块或直接吃',
+          tags: ['维生素', '膳食纤维'] },
+      ],
+      nutrition: { cal: '495 kcal', pro: '22g', carb: '58g', fat: '15g' },
+      tips: '包子可以周末提前包好冷冻，早上直接蒸。豆浆+鸡蛋双重蛋白保障，苹果提供维生素和膳食纤维，帮助消化吸收。',
+      shopping: [{n:'猪肉馅',q:'300g'},{n:'面粉',q:'1袋'},{n:'酵母',q:'1包'},{n:'黄豆',q:'200g'},{n:'鸡蛋',q:'×10'},{n:'苹果',q:'×3'}]
+    },
+    {
+      dishes: [
+        { name: '葱花饼', main: true, cal: '260 kcal',
+          recipe: '1. 面粉加热水揉面，醒面20分钟\n2. 擀成薄片，刷油撒盐和葱花\n3. 卷起盘成圆形，擀平\n4. 平底锅少油，中火煎至两面金黄',
+          tags: ['酥脆', '15分钟'] },
+        { name: '皮蛋瘦肉粥', main: false, cal: '150 kcal',
+          recipe: '1. 大米+瘦肉丝+姜丝煮粥\n2. 皮蛋切小块，粥快好时加入\n3. 加盐和白胡椒粉调味，撒葱花',
+          tags: ['咸香开胃', '蛋白质丰富'] },
+        { name: '凉拌木耳', main: false, cal: '40 kcal',
+          recipe: '1. 木耳泡发焯水3分钟\n2. 蒜末+醋+生抽+辣椒油拌匀',
+          tags: ['补铁', '低脂'] },
+        { name: '酸奶', main: false, cal: '120 kcal',
+          recipe: '直接饮用，可加燕麦和蓝莓',
+          tags: ['益生菌', '促消化'] },
+      ],
+      nutrition: { cal: '570 kcal', pro: '20g', carb: '68g', fat: '20g' },
+      tips: '葱花饼酥脆可口，皮蛋瘦肉粥咸香开胃。木耳补铁对高中生用脑有帮助，酸奶促进肠胃蠕动。建议粥可以晚上用电饭煲预约，早上直接吃。',
+      shopping: [{n:'面粉',q:'1袋'},{n:'大米',q:'1袋'},{n:'瘦肉',q:'200g'},{n:'皮蛋',q:'×3'},{n:'木耳',q:'1把'},{n:'酸奶',q:'×4'}]
+    },
+    {
+      dishes: [
+        { name: '三明治', main: true, cal: '300 kcal',
+          recipe: '1. 全麦吐司2片\n2. 煎蛋+生菜+火腿片+番茄片\n3. 挤少许沙拉酱，盖上一片吐司\n4. 对角切开',
+          tags: ['西式', '10分钟'] },
+        { name: '玉米汁', main: false, cal: '110 kcal',
+          recipe: '甜玉米粒+牛奶放入榨汁机，打2分钟即可',
+          tags: ['香甜', '粗粮'] },
+        { name: '香蕉', main: false, cal: '90 kcal',
+          recipe: '直接吃，或切片夹在三明治里',
+          tags: ['补钾', '快速供能'] },
+      ],
+      nutrition: { cal: '500 kcal', pro: '18g', carb: '65g', fat: '16g' },
+      tips: '三明治是最快的早餐方案之一，5分钟搞定。全麦吐司提供复合碳水，玉米汁是粗粮饮品，香蕉快速补充能量。适合赶时间的早晨。',
+      shopping: [{n:'全麦吐司',q:'1袋'},{n:'鸡蛋',q:'×10'},{n:'生菜',q:'1包'},{n:'火腿片',q:'1包'},{n:'番茄',q:'×3'},{n:'甜玉米',q:'×2'},{n:'香蕉',q:'×3'}]
+    },
+  ],
+  fatloss: [
+    {
+      dishes: [
+        { name: '全麦鸡蛋三明治', main: true, cal: '220 kcal',
+          recipe: '1. 全麦吐司1片（约70kcal）\n2. 煎蛋1个（少油或不粘锅无油）\n3. 生菜+番茄片\n4. 不加沙拉酱，用少许黑胡椒调味',
+          tags: ['低GI', '高蛋白', '减脂'] },
+        { name: '黑咖啡/无糖豆浆', main: false, cal: '30 kcal',
+          recipe: '黑咖啡直接冲泡，或无糖豆浆加热',
+          tags: ['促代谢', '0糖'] },
+        { name: '小番茄', main: false, cal: '25 kcal',
+          recipe: '洗净直接吃，6-8颗',
+          tags: ['维生素C', '低卡'] },
+      ],
+      nutrition: { cal: '275 kcal', pro: '16g', carb: '28g', fat: '10g' },
+      tips: '减脂期早餐建议300kcal以内。全麦吐司GI值低，饱腹感强；鸡蛋提供优质蛋白维持肌肉；黑咖啡促进脂肪代谢。这套搭配热量仅275kcal，但蛋白质充足，不会饿到中午。',
+      shopping: [{n:'全麦吐司',q:'1袋'},{n:'鸡蛋',q:'×10'},{n:'生菜',q:'1包'},{n:'小番茄',q:'1盒'},{n:'黑咖啡',q:'1盒'}]
+    },
+    {
+      dishes: [
+        { name: '燕麦酸奶碗', main: true, cal: '200 kcal',
+          recipe: '1. 即食燕麦40g + 无糖酸奶150g\n2. 撒蓝莓/草莓少许\n3. 淋1茶匙蜂蜜（可选）\n4. 冷藏一晚口感更好',
+          tags: ['高纤维', '益生菌', '减脂'] },
+        { name: '水煮蛋', main: false, cal: '75 kcal',
+          recipe: '冷水下锅煮7分钟',
+          tags: ['完美蛋白', '饱腹'] },
+        { name: '黄瓜条', main: false, cal: '15 kcal',
+          recipe: '黄瓜切条，蘸少许低脂酸奶吃',
+          tags: ['几乎0卡', '清脆'] },
+      ],
+      nutrition: { cal: '290 kcal', pro: '18g', carb: '32g', fat: '8g' },
+      tips: '燕麦是减脂神器，β-葡聚糖提供超强饱腹感。酸奶+燕麦的组合可以提前一晚准备好，早上直接吃，零等待。水煮蛋是减脂期最佳蛋白质来源。',
+      shopping: [{n:'即食燕麦',q:'1袋'},{n:'无糖酸奶',q:'×4'},{n:'蓝莓',q:'1盒'},{n:'鸡蛋',q:'×10'},{n:'黄瓜',q:'×2'}]
+    },
+    {
+      dishes: [
+        { name: '鸡胸肉蔬菜卷', main: true, cal: '230 kcal',
+          recipe: '1. 鸡胸肉切薄片，用盐+黑胡椒腌制\n2. 不粘锅煎熟（5分钟）\n3. 全麦卷饼铺开，放鸡肉+生菜+胡萝卜丝\n4. 卷起切段',
+          tags: ['高蛋白低脂', '减脂'] },
+        { name: '无糖豆浆', main: false, cal: '50 kcal',
+          recipe: '豆浆机打好，不加糖',
+          tags: ['植物蛋白', '0糖'] },
+        { name: '猕猴桃', main: false, cal: '40 kcal',
+          recipe: '切半用勺吃',
+          tags: ['维C之王', '促消化'] },
+      ],
+      nutrition: { cal: '320 kcal', pro: '28g', carb: '25g', fat: '8g' },
+      tips: '鸡胸肉是减脂期蛋白质性价比最高的食材，每100g仅130kcal却含31g蛋白质。搭配全麦卷饼和蔬菜，饱腹感强、热量低。猕猴桃的维生素C含量是橙子的2倍。',
+      shopping: [{n:'鸡胸肉',q:'300g'},{n:'全麦卷饼',q:'1袋'},{n:'生菜',q:'1包'},{n:'胡萝卜',q:'×2'},{n:'黄豆',q:'200g'},{n:'猕猴桃',q:'×3'}]
+    },
+  ]
+};
+
+let currentMode = 'normal';
+let currentIdx = { normal: 0, fatloss: 0 };
+let weekMode = 'normal';
+let weekOffset = 0;
+
+// ===== SPA NAVIGATION =====
+function switchPage(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.querySelector('.nav-links a[data-page="' + page + '"]').classList.add('active');
+  window.scrollTo(0, 0);
+  if (page === 'week') renderWeekPlan();
+  if (page === 'shopping') renderShopPage();
+}
+
+// ===== HOME PAGE FUNCTIONS =====
+function renderBreakfast() {
+  const data = breakfastData[currentMode][currentIdx[currentMode]];
+  const isFatLoss = currentMode === 'fatloss';
+
+  // Dishes
+  document.getElementById('dishList').innerHTML = data.dishes.map((d, i) => `
+    <div class="dish-item" onclick="toggleDish(${i})">
+      <div class="dish-top">
+        <div class="dish-name-row">
+          <span class="dish-name">${d.name}</span>
+          ${d.main ? '<span class="dish-main-tag">主食</span>' : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <span class="dish-cal">${d.cal}</span>
+          <span class="dish-expand" id="expand-${i}">▼</span>
+        </div>
+      </div>
+      <div class="dish-detail" id="detail-${i}">
+        <div class="dish-detail-inner">
+          <div class="recipe-label">📝 做法</div>
+          <div class="recipe-text">${d.recipe.replace(/\n/g, '<br>')}</div>
+          <div class="recipe-tags">
+            ${d.tags.map(t => `<span class="recipe-tag${isFatLoss && t.includes('减脂') ? ' fat-loss' : ''}">${t}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Nutrition
+  const n = data.nutrition;
+  document.getElementById('nutritionGrid').innerHTML = `
+    <div class="nutr-card"><div class="nutr-val">${n.cal}</div><div class="nutr-label">总热量</div></div>
+    <div class="nutr-card"><div class="nutr-val">${n.pro}</div><div class="nutr-label">蛋白质</div></div>
+    <div class="nutr-card"><div class="nutr-val">${n.carb}</div><div class="nutr-label">碳水化合物</div></div>
+    <div class="nutr-card"><div class="nutr-val">${n.fat}</div><div class="nutr-label">脂肪</div></div>
+  `;
+
+  // Tips
+  const tipsEl = document.getElementById('nutritionTips');
+  tipsEl.className = 'tips-card ' + (isFatLoss ? 'fat-loss' : 'normal');
+  tipsEl.innerHTML = `<div class="tips-title">${isFatLoss ? '🔥 减脂小贴士' : '💡 营养搭配建议'}</div>${data.tips}`;
+
+  // Shopping
+  document.getElementById('shopCount').textContent = '共' + data.shopping.length + '样';
+  document.getElementById('shoppingList').innerHTML = data.shopping.map(s =>
+    `<div class="shop-item"><span class="name">${s.n}</span><span class="qty">${s.q}</span></div>`
+  ).join('');
+}
+
+function toggleDish(idx) {
+  document.getElementById('detail-' + idx).classList.toggle('open');
+  document.getElementById('expand-' + idx).classList.toggle('open');
+}
+
+function switchMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentIdx[mode] = 0;
+  renderBreakfast();
+  showToast(mode === 'fatloss' ? '已切换到减脂模式 🔥' : '已切换到营养均衡模式 💪');
+}
+
+function refreshBreakfast() {
+  const list = breakfastData[currentMode];
+  currentIdx[currentMode] = (currentIdx[currentMode] + 1) % list.length;
+  renderBreakfast();
+  showToast('已换一组新早餐方案 ✨');
+}
+
+function copyList() {
+  const items = document.querySelectorAll('.shop-item');
+  let text = '明早买菜清单：\n';
+  items.forEach(item => { text += item.textContent.trim() + '\n'; });
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('清单已复制，发给家人吧 📋'));
+  } else {
+    showToast('清单已复制 📋');
+  }
+}
+
+document.querySelectorAll('.date-item').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.date-item').forEach(i => i.classList.remove('active'));
+    this.classList.add('active');
+    refreshBreakfast();
+  });
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+// ===== WEEK PLAN PAGE =====
+function getWeekDates() {
+  const now = new Date();
+  const dayOfWeek = now.getDay();
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - (dayOfWeek === 0 ? 6 : dayOfWeek - 1));
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    dates.push(d);
+  }
+  return dates;
+}
+
+function getWeekPlanData() {
+  const list = breakfastData[weekMode];
+  const plan = [];
+  for (let i = 0; i < 7; i++) {
+    plan.push(list[(i + weekOffset) % list.length]);
+  }
+  return plan;
+}
+
+function parseNutritionVal(str) {
+  return parseInt(str.replace(/[^0-9]/g, ''));
+}
+
+function renderWeekPlan() {
+  const dates = getWeekDates();
+  const weekNames = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  const plan = getWeekPlanData();
+  const tbody = document.getElementById('weekTableBody');
+
+  let totalCal = 0, totalPro = 0, totalCarb = 0, totalFat = 0;
+
+  tbody.innerHTML = plan.map((data, i) => {
+    const mainDish = data.dishes.find(d => d.main);
+    const sideDishes = data.dishes.filter(d => !d.main);
+    const n = data.nutrition;
+    totalCal += parseNutritionVal(n.cal);
+    totalPro += parseNutritionVal(n.pro);
+    totalCarb += parseNutritionVal(n.carb);
+    totalFat += parseNutritionVal(n.fat);
+    const dateStr = (dates[i].getMonth() + 1) + '/' + dates[i].getDate();
+    return `<tr>
+      <td><span class="day-name">${weekNames[i]}</span></td>
+      <td><span class="day-date">${dateStr}</span></td>
+      <td><span class="main-dish">${mainDish ? mainDish.name : '-'}</span></td>
+      <td><span class="side-dishes">${sideDishes.map(d => d.name).join('、')}</span></td>
+      <td><span class="total-cal">${n.cal}</span></td>
+    </tr>`;
+  }).join('');
+
+  const avgCal = Math.round(totalCal / 7);
+  const avgPro = Math.round(totalPro / 7);
+  const avgCarb = Math.round(totalCarb / 7);
+  const avgFat = Math.round(totalFat / 7);
+
+  document.getElementById('weekAvgGrid').innerHTML = `
+    <div class="nutr-card"><div class="nutr-val">${avgCal} kcal</div><div class="nutr-label">日均热量</div></div>
+    <div class="nutr-card"><div class="nutr-val">${avgPro}g</div><div class="nutr-label">日均蛋白质</div></div>
+    <div class="nutr-card"><div class="nutr-val">${avgCarb}g</div><div class="nutr-label">日均碳水</div></div>
+    <div class="nutr-card"><div class="nutr-val">${avgFat}g</div><div class="nutr-label">日均脂肪</div></div>
+  `;
+}
+
+function switchWeekMode(mode, btn) {
+  weekMode = mode;
+  document.querySelectorAll('.week-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  weekOffset = 0;
+  renderWeekPlan();
+}
+
+function regenWeekPlan() {
+  weekOffset = Math.floor(Math.random() * breakfastData[weekMode].length);
+  renderWeekPlan();
+  showToast('已重新生成本周计划 ✨');
+}
+
+// ===== SHOPPING PAGE =====
+const foodCategoryMap = {
+  '主食类': ['面粉', '大米', '小米', '全麦吐司', '全麦卷饼', '即食燕麦', '甜玉米'],
+  '蛋奶类': ['鸡蛋', '牛奶', '酸奶', '无糖酸奶', '豆浆', '黑咖啡'],
+  '蔬菜类': ['黄瓜', '生菜', '番茄', '小番茄', '木耳', '胡萝卜', '皮蛋', '瘦肉', '猪肉馅', '鸡胸肉'],
+  '水果类': ['苹果', '香蕉', '猕猴桃', '蓝莓', '草莓'],
+  '其他': ['酵母', '黄豆', '火腿片']
+};
+
+function getFoodCategory(name) {
+  for (const [cat, items] of Object.entries(foodCategoryMap)) {
+    if (items.includes(name)) return cat;
+  }
+  return '其他';
+}
+
+const categoryIcons = {
+  '主食类': '🍚',
+  '蛋奶类': '🥚',
+  '蔬菜类': '🥬',
+  '水果类': '🍎',
+  '其他': '📦'
+};
+
+function renderShopPage() {
+  const plan = getWeekPlanData();
+  const merged = {};
+  plan.forEach(data => {
+    data.shopping.forEach(item => {
+      if (merged[item.n]) {
+        merged[item.n] = item.q;
+      } else {
+        merged[item.n] = item.q;
+      }
+    });
+  });
+
+  const grouped = {};
+  for (const [name, qty] of Object.entries(merged)) {
+    const cat = getFoodCategory(name);
+    if (!grouped[cat]) grouped[cat] = [];
+    grouped[cat].push({ name, qty });
+  }
+  // Sort categories
+  const catOrder = ['主食类', '蛋奶类', '蔬菜类', '水果类', '其他'];
+  const sortedCats = catOrder.filter(c => grouped[c]);
+
+  const container = document.getElementById('shopPageContainer');
+  let html = '';
+
+  sortedCats.forEach(cat => {
+    html += `<div class="shop-category-card">
+      <div class="shop-category-title"><span class="cat-icon">${categoryIcons[cat]}</span>${cat}（${grouped[cat].length}种）</div>
+      <div class="shop-category-grid">
+        ${grouped[cat].map(item => `<div class="shop-list-item"><span class="item-name">${item.name}</span><span class="item-qty">${item.qty}</span></div>`).join('')}
+      </div>
+    </div>`;
+  });
+
+  // Copy all button
+  html += `<div class="shop-copy-all-bar">
+    <button class="shop-copy-all-btn" onclick="copyWeekShopList()">📋 一键复制全部清单</button>
+  </div>`;
+
+  // Total estimate
+  const totalItems = Object.keys(merged).length;
+  const estimatedCost = totalItems * 8 + Math.floor(Math.random() * 20);
+  html += `<div class="shop-total-card">
+    <div class="shop-total-label">预估本周早餐总花费</div>
+    <div class="shop-total-value">¥${estimatedCost}</div>
+    <div class="shop-total-note">共 ${totalItems} 种食材 · 价格仅供参考，以实际购买为准</div>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+function copyWeekShopList() {
+  const plan = getWeekPlanData();
+  const merged = {};
+  plan.forEach(data => {
+    data.shopping.forEach(item => {
+      merged[item.n] = item.q;
+    });
+  });
+
+  const catOrder = ['主食类', '蛋奶类', '蔬菜类', '水果类', '其他'];
+  const grouped = {};
+  for (const [name, qty] of Object.entries(merged)) {
+    const cat = getFoodCategory(name);
+    if (!grouped[cat]) grouped[cat] = [];
+    grouped[cat].push(name + ' ' + qty);
+  }
+
+  let text = '本周早餐买菜清单：\n\n';
+  catOrder.forEach(cat => {
+    if (grouped[cat]) {
+      text += '【' + cat + '】\n';
+      grouped[cat].forEach(item => { text += '  ' + item + '\n'; });
+      text += '\n';
+    }
+  });
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('完整清单已复制，去超市吧 🛒'));
+  } else {
+    showToast('完整清单已复制 🛒');
+  }
+}
+
+// ===== PROFILE PAGE =====
+function toggleTaste(el) {
+  el.classList.toggle('active');
+}
+
+function switchProfileMode(mode, btn) {
+  document.querySelectorAll('.profile-toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function saveProfile() {
+  const reminder = document.getElementById('profileReminder').value;
+  const grade = document.getElementById('profileGrade').value;
+  const tastes = [];
+  document.querySelectorAll('.taste-tag.active').forEach(t => tastes.push(t.dataset.taste));
+  const mode = document.querySelector('.profile-toggle-btn.active').dataset.pmode;
+
+  // Save to localStorage
+  const settings = { reminder, grade, tastes, mode };
+  localStorage.setItem('breakfast_profile', JSON.stringify(settings));
+
+  showToast('设置已保存');
+}
+
+function loadProfile() {
+  const saved = localStorage.getItem('breakfast_profile');
+  if (!saved) return;
+  try {
+    const settings = JSON.parse(saved);
+    if (settings.reminder) document.getElementById('profileReminder').value = settings.reminder;
+    if (settings.grade) document.getElementById('profileGrade').value = settings.grade;
+    if (settings.mode) {
+      document.querySelectorAll('.profile-toggle-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.pmode === settings.mode);
+      });
+    }
+    if (settings.tastes && settings.tastes.length) {
+      document.querySelectorAll('.taste-tag').forEach(t => {
+        t.classList.toggle('active', settings.tastes.includes(t.dataset.taste));
+      });
+    }
+  } catch (e) {}
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', function() {
+  renderBreakfast();
+  loadProfile();
+});
+</script>
+</body>
+</html>
